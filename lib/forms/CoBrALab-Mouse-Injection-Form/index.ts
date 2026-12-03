@@ -47,6 +47,8 @@ export default defineInstrument({
       label: "Subcutaneous injection type",
       options: {
         "Analgesic": "Analgesic",
+        "Semaglutide": "Semaglutide",
+        "Semaglutide-Vehicle": "Semaglutide-Vehicle",
         "Other": "Other"
       }
     },(type) => type === "Subcutaneous"),
@@ -257,7 +259,7 @@ export default defineInstrument({
   validationSchema: z.object({
     roomNumber: z.string(),
     injectionType: z.enum(["Subcutaneous","IP"]),
-    subcutaneousInjectionType: z.enum(["Analgesic", "Other"]).optional(),
+    subcutaneousInjectionType: z.enum(["Analgesic", "Semaglutide", "Semaglutide-Vehicle", "Other"]).optional(),
     subcutaneousInjectionTypeOther: z.string().optional(),
     subcutaneousInjectionPostOperation: z.boolean().optional(),
     postOperationDay: z.date().optional(),
