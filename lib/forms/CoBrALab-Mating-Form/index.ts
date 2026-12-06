@@ -8,7 +8,7 @@ export default defineInstrument({
   language: 'en',
   tags: ['Mating', 'Mouse','Origin','Plug'],
   internal: {
-    edition: 1,
+    edition: 2,
     name: 'MOUSE_MATING_FORM'
   },
   content: {
