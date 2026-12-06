@@ -100,6 +100,11 @@ export default defineInstrument({
       variant: "input",
       label: "Total number of mice in mating cage"
     },
+    iglooAdded: {
+      kind: "boolean",
+      variant: "radio",
+      label: "Igloo added to the mating cage (optional)"
+    },
     additionalComments: {
       kind: "string",
       variant: "textarea",
@@ -157,6 +162,11 @@ export default defineInstrument({
       visibility: 'visible',
       ref: "numberOfMice"
     },
+    iglooAdded: {
+      kind: "const",
+      visibility: 'visible',
+      ref: "iglooAdded"
+    },
      roomNumber: {
       kind: 'const',
       visibility: 'visible',
@@ -195,6 +205,7 @@ export default defineInstrument({
   partnerMouseGenotypeOther: z.string().optional(),
   roomNumber: z.string(),
   numberOfMice: z.number().int().min(2),
+  iglooAdded: z.boolean().optional(),
   reasonForMating: z.string(),
   additionalComments: z.string().optional()
 })
