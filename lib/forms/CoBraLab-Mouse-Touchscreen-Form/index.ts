@@ -123,6 +123,8 @@ export default defineInstrument({
       kind: "boolean",
       variant: "radio",
       label: "Did the mouse fail the session?",
+      description:
+        "Optional. Leave this empty for a stage that has no pass/fail criterion.",
     },
     failureReason: {
       kind: "dynamic",
@@ -239,7 +241,7 @@ export default defineInstrument({
     milkshakeExpiration: z.date(),
     milkshakeBrand: z.enum(["Neilson Strawberry Milkshake", "Other"]),
     milkshakeBrandOther: z.string().optional(),
-    trialFailed: z.boolean(),
+    trialFailed: z.boolean().optional(),
     failureReason: z.string().optional(),
     additionalComments: z.string().optional(),
   }),
