@@ -28,14 +28,14 @@ export default defineInstrument({
       variant: "select",
       label: "Experiment stage",
       options: {
-        habituation: "Habituation",
-        habituation2a: "Habituation2a",
-        habituation2b: "Habituation2b",
-        "initial touch": "Initial touch",
-        "must touch": "Must touch",
-        "must initiate": "Must initiate",
-        "punish incorrect": "Punish incorrect",
-        "full session": "Full session",
+        habituation: "Habituation 1",
+        habituation2a: "Habituation 2a",
+        habituation2b: "Habituation 2b",
+        "initial touch": "Initial Touch",
+        "must touch": "Must Touch",
+        "must initiate": "Must Initiate",
+        "punish incorrect": "Punish Incorrect",
+        "full session": "Task (training complete)",
       },
     },
     pvdStage: {
@@ -51,9 +51,12 @@ export default defineInstrument({
             variant: "radio",
             label: "PVD experiment stage",
             options: {
-              acquisition: "Acquisition",
-              reversal: "Reversal",
-              "re-reversal": "Re-reversal",
+              "punish incorrect": "Punish Incorrect (PI)",
+              acquisition: "Acquisition (ACQ)",
+              baseline: "Baseline (B)",
+              "reversal 10 trials": "Reversal 10 trials (PVR10)",
+              reversal: "Reversal (PVR)",
+              "re-reversal": "Re-Reversal (RR)",
             },
           };
         }
@@ -75,7 +78,7 @@ export default defineInstrument({
             options: {
               "4 second stimulus": "4 second stimulus",
               "2 second stimulus": "2 second stimulus",
-              "Pro trial": "Pro trial",
+              "Probe trial": "Probe trial",
             },
           };
         }
@@ -232,9 +235,18 @@ export default defineInstrument({
       "punish incorrect",
       "full session",
     ]),
-    pvdStage: z.enum(["acquisition", "reversal", "re-reversal"]).optional(),
+    pvdStage: z
+      .enum([
+        "punish incorrect",
+        "acquisition",
+        "baseline",
+        "reversal 10 trials",
+        "reversal",
+        "re-reversal",
+      ])
+      .optional(),
     fiveChoiceStage: z
-      .enum(["4 second stimulus", "2 second stimulus", "Pro trial"])
+      .enum(["4 second stimulus", "2 second stimulus", "Probe trial"])
       .optional(),
     chamberNumber: z.number().min(1).max(12),
     chamberSerialCode: z.string(),
