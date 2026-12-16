@@ -85,6 +85,31 @@ export default defineInstrument({
         return null;
       },
     },
+    probeStimulusDuration: {
+      kind: "dynamic",
+      deps: ["experimentType", "experimentStage", "fiveChoiceStage"],
+      render(data) {
+        if (
+          data.experimentType === "5-choice" &&
+          data.experimentStage === "full session" &&
+          data.fiveChoiceStage === "Probe trial"
+        ) {
+          return {
+            kind: "string",
+            variant: "radio",
+            label: "Probe trial stimulus duration (optional)",
+            options: {
+              "0.6 s": "0.6 s",
+              "0.8 s": "0.8 s",
+              "1.0 s": "1.0 s",
+              "1.5 s": "1.5 s",
+              "2.0 s": "2.0 s",
+            },
+          };
+        }
+        return null;
+      },
+    },
     chamberNumber: {
       kind: "number",
       variant: "input",
@@ -182,6 +207,11 @@ export default defineInstrument({
       label: "5-choice session stage",
       ref: "fiveChoiceStage",
     },
+    probeStimulusDuration: {
+      kind: "const",
+      label: "Probe trial stimulus duration",
+      ref: "probeStimulusDuration",
+    },
     chamberNumber: {
       kind: "const",
       label: "Chamber number",
@@ -247,6 +277,9 @@ export default defineInstrument({
       .optional(),
     fiveChoiceStage: z
       .enum(["4 second stimulus", "2 second stimulus", "Probe trial"])
+      .optional(),
+    probeStimulusDuration: z
+      .enum(["0.6 s", "0.8 s", "1.0 s", "1.5 s", "2.0 s"])
       .optional(),
     chamberNumber: z.number().min(1).max(12),
     chamberSerialCode: z.string(),
