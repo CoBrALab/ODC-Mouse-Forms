@@ -301,21 +301,7 @@ export default defineInstrument({
                 kind: 'dynamic',
                 deps: ['bodyPartExtracted'],
                 render(data) {
-                  if (data.bodyPartExtracted === 'Brain') {
-                    return {
-                      kind: 'string',
-                      variant: 'select',
-                      label: 'Brain extraction motive',
-                      options: {
-                        "ELISA": 'ELISA',
-                        "Immunohistochemistry": 'Immunohistochemistry',
-                        "Immunofluorescence": "Immunofluorescence",
-                        "ex-Vivo MRI": "ex-Vivo MRI",
-                        'RNA sequencing': 'RNA sequencing',
-                        "Other": 'Other'
-                      }
-                    };
-                  } else if (data.bodyPartExtracted === 'Blood extraction') {
+                  if (data.bodyPartExtracted === 'Blood extraction') {
                     return {
                       kind: 'string',
                       variant: 'select',
@@ -364,37 +350,13 @@ export default defineInstrument({
               overnightStorageSolution: {
                 kind: 'string',
                 variant: 'select',
-                label: 'Overnight storage solution',
+                label: 'Immediate storage solution',
                 options: {
                   'Ethanol': 'Ethanol 70%',
                   'Sodium Azide': 'Sodium Azide',
                   'Gadolinium Bath': 'Gadolinium Bath',
                   'PFA': 'PFA',
                   'None': 'None'
-                }
-              },
-
-              bodyPartStorageSolution: {
-                kind: 'string',
-                variant: 'select',
-                label: 'Final storage solution',
-                options: {
-                  "Ethanol": 'Ethanol 70%',
-                  'Sodium Azide': 'Sodium Azide',
-                  'Gadolinium Bath': 'Gadolinium Bath',
-                  'PFA': 'PFA',
-                  "None": 'None'
-                }
-              },
-              bodyPartStorageLocation: {
-                kind: 'string',
-                variant: 'select',
-                label: 'Storage Location',
-                options: {
-                  "Fridge": 'Fridge',
-                  "-20° Freezer": '-20° Freezer',
-                  "-80° Freezer":"-80° Freezer",
-                  'Room temperature storage': 'Room temperature storage'
                 }
               },
             }
@@ -538,13 +500,11 @@ export default defineInstrument({
         const bodyExtractionValues = data.bodyExtractionInfo || []
         const bodyExtractionResults = bodyExtractionValues.map(info => ({
           "Body part extracted": info.bodyPartExtracted,
-          "Extraction motive": info.extractionMotive,
+          "Blood extraction type": info.extractionMotive,
           "Extraction reason comments": info.bodyExtractionComments,
           "PFA batch": info.pfaBatch,
           "PFA batch expiration": info.pfaBatchExpiration,
-          "Overnight storage solution": info.overnightStorageSolution,
-          "Body part storage solution": info.bodyPartStorageSolution,
-          "Body part storage location": info.bodyPartStorageLocation,
+          "Immediate storage solution": info.overnightStorageSolution,
         }))
         return bodyExtractionResults
       }
@@ -621,20 +581,7 @@ export default defineInstrument({
             'Gadolinium Bath',
             'PFA',
             'None'
-          ]).optional(),
-          bodyPartStorageSolution: z.enum([
-          'Ethanol',
-          'Sodium Azide',
-          'Gadolinium Bath',
-          'PFA',
-          'None'
-        ]),
-          bodyPartStorageLocation: z.enum([
-          'Fridge',
-          '-20° Freezer',
-          '-80° Freezer',
-          'Room temperature storage'
-        ])
+          ]).optional()
         })
       )
       .optional(),
